@@ -1,19 +1,5 @@
 // Хиро SMUSSI: карусель банок, цвет вкуса, крышки для выбора, автопрокрутка.
-const NBSP = ' ';
-const FLAVORS = [
-  { id: 'pineapple', name: 'Ананас', c: '#fdbd00', ink: '#8f6200', flower: 'flower-plumeria',
-    text: `Сладкий спелый ананас и${NBSP}нежные кокосовые сливки. Пребиотики, без${NBSP}сахара.` },
-  { id: 'orange', name: 'Апельсин', c: '#fe7a03', ink: '#a84700', flower: 'flower-orange',
-    text: `Сочный апельсин с${NBSP}лёгкой кислинкой${NBSP}— заряд витамина${NBSP}C на${NBSP}весь день.` },
-  { id: 'kiwi', name: 'Киви', c: '#1f9509', ink: '#1d6e0d', flower: 'flower-blue',
-    text: `Яркий киви, освежающий и${NBSP}бодрый. Только фрукты и${NBSP}кокосовые сливки.` },
-  { id: 'coconut', name: 'Кокос', c: '#a44e1b', ink: '#7e3a12', flower: 'flower-plumeria',
-    text: `Кокосовая мякоть и${NBSP}сливки${NBSP}— мягко, густо и${NBSP}совсем без${NBSP}молока.` },
-  { id: 'pitaya', name: 'Питайя', c: '#db1452', ink: '#a80f40', flower: 'flower-strelitzia',
-    text: `Драконий фрукт с${NBSP}ягодной сладостью и${NBSP}самым ярким цветом в${NBSP}линейке.` },
-  { id: 'figs', name: 'Инжир', c: '#411d9c', ink: '#411d9c', flower: 'flower-blue',
-    text: `Спелый инжир с${NBSP}медовыми нотами${NBSP}— десерт, в${NBSP}котором нет${NBSP}сахара.` },
-];
+const FLAVORS = window.FLAVORS;
 const AUTO = 6000;      // мс на один вкус
 const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
@@ -136,5 +122,14 @@ window.addEventListener('mousemove', (e) => {
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   layers.forEach(([el, k]) => { el.style.translate = `${x * k}px ${y * k}px`; });
 });
+
+// переход на страницу вкуса: по кнопке и по банке
+function openFlavor(e) {
+  e.preventDefault();
+  const f = FLAVORS[cur], d = document.querySelector(".disc").getBoundingClientRect();
+  wipeTo("product.html?f=" + f.id, f.c, d.left + d.width / 2, d.top + d.height / 2);
+}
+document.querySelector(".copy .btn--main").addEventListener("click", openFlavor);
+cans.addEventListener("click", openFlavor);
 
 go(0, 1);

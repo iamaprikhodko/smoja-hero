@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMUSSI — вкус</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="product.css">
+</head>
+<body class="pg">
+
+<section class="p-top">
+  <header class="head">
+    <a class="logo" href="index.html" aria-label="SMUSSI — на главную"></a>
+    <nav class="nav">
+      <a href="#">Наша история</a>
+      <a href="index.html">Продукты</a>
+      <a href="#">Рецепты</a>
+      <a href="#">Вопросы</a>
+      <a href="#">Блог</a>
+    </nav>
+    <a class="btn btn--ghost head-buy" href="#">Где купить</a>
+    <button class="burger" aria-label="Меню"><span></span><span></span></button>
+  </header>
+
+  <div class="p-scene">
+    <div class="disc"></div>
+    <img class="p-fruit" id="fruit" alt="">
+    <img class="p-can" id="can" alt="">
+    <img class="p-flower" id="flower" alt="">
+  </div>
+
+  <div class="p-info">
+    <a class="p-back" href="index.html">← Все вкусы</a>
+    <p class="eyebrow" id="tag"></p>
+    <h1 class="p-name" id="name"></h1>
+    <p class="p-text" id="about"></p>
+    <ul class="p-badges">
+      <li>Пребиотики</li><li>Без&nbsp;сахара</li><li>Без&nbsp;молока</li><li>150&nbsp;мл</li>
+    </ul>
+    <div class="p-actions">
+      <a class="btn btn--main" href="#">Где купить</a>
+      <a class="btn btn--ghost" href="#inside">Что внутри</a>
+    </div>
+  </div>
+</section>
+
+<section class="p-inside" id="inside">
+  <h2 class="p-h2">Что внутри</h2>
+  <p class="p-lead">Только фрукты, кокосовые сливки и&nbsp;пребиотик. Без&nbsp;сахара, молока и&nbsp;ароматизаторов.</p>
+  <ul class="parts" id="parts"></ul>
+  <img class="p-lid" id="lid" alt="">
+</section>
+
+<section class="p-why">
+  <div class="why">
+    <h3>Пребиотики</h3>
+    <p>Инулин питает полезные бактерии кишечника и&nbsp;помогает пищеварению.</p>
+  </div>
+  <div class="why">
+    <h3>Без&nbsp;сахара</h3>
+    <p>Сладость даёт только спелый фрукт. Ни&nbsp;сахара, ни&nbsp;сиропов, ни&nbsp;подсластителей.</p>
+  </div>
+  <div class="why">
+    <h3>Только растения</h3>
+    <p>Вместо молока&nbsp;— кокосовые сливки. Подходит веганам и&nbsp;тем, кто не&nbsp;пьёт молоко.</p>
+  </div>
+</section>
+
+<section class="p-more">
+  <h2 class="p-h2">Другие вкусы</h2>
+  <div class="more" id="more"></div>
+</section>
+
+<footer class="p-foot">
+  <a class="logo" href="index.html" aria-label="SMUSSI"></a>
+  <span>© 2026 SMUSSI · тропические смусси</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="product.js"></script>
+</body>
+</html>

@@ -124,7 +124,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   background: var(--c);
   transition: background-color var(--t) ease;
 }
-.cans { position: absolute; inset: 0; z-index: 2; }
+.cans { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+.wipe { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
 .can {
   position: absolute; left: 50%; top: 50%;
   width: calc(640 * var(--u));
