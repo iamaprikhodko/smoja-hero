@@ -4,11 +4,10 @@
   const box = document.getElementById('loader');
   if (!box) return;
   const F = window.FLAVORS;
-  const PICS = [
-    ...F.map((f) => `img/fruit-${f.id}.webp`),
-    'img/flower-plumeria.webp', 'img/flower-orange.webp', 'img/flower-blue.webp', 'img/flower-strelitzia.webp',
-  ];
-  const NEED = [...F.map((f) => `img/can-${f.id}.webp`), ...F.map((f) => `img/lid-${f.id}.webp`), ...PICS];
+  // только фрукт первого вкуса, с которого начинается хиро (ананас)
+  const FIRST = F[0];
+  const PICS = [`img/fruit-${FIRST.id}.webp`];
+  const NEED = [...F.map((f) => `img/can-${f.id}.webp`), ...F.map((f) => `img/lid-${f.id}.webp`), ...F.map((f) => `img/fruit-${f.id}.webp`), ...F.map((f) => `img/${f.flower}.webp`)];
   const MIN = 2200; // не короче, чтобы успеть увидеть
   const BACK = 'cubic-bezier(.3,1.4,.5,1)';
 
