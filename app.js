@@ -132,4 +132,5 @@ function openFlavor(e) {
 document.querySelector(".copy .btn--main").addEventListener("click", openFlavor);
 cans.addEventListener("click", openFlavor);
 
-go(0, 1);
+// старт после загрузки (лоадер с фруктами), без лоадера — сразу
+if (window.LOADER) window.LOADER.then(() => go(0, 1)); else go(0, 1);

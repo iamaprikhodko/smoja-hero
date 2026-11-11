@@ -244,3 +244,25 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01s !important; }
 }
+
+/* лоадер: фон заполняется фруктами */
+.loader {
+  position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  background: var(--cream); pointer-events: none;
+}
+.loader-pic {
+  position: absolute; visibility: hidden;
+  filter: drop-shadow(0 10px 18px rgba(30, 20, 0, .18));
+}
+.loader-logo {
+  position: absolute; left: 50%; top: 50%; z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: calc(28 * var(--u)) calc(44 * var(--u));
+  border-radius: 1000px; background: var(--cream);
+  box-shadow: 0 calc(16 * var(--u)) calc(48 * var(--u)) rgba(30, 20, 0, .18);
+}
+.loader-logo .logo { display: block; width: calc(260 * var(--u)); height: calc(50 * var(--u)); }
+@media (max-width: 640px) {
+  .loader-logo { padding: calc(18 * var(--p)) calc(28 * var(--p)); }
+  .loader-logo .logo { width: calc(170 * var(--p)); height: calc(33 * var(--p)); }
+}
