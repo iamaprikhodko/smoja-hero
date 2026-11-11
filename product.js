@@ -41,10 +41,14 @@ if (came) {
   w.animate([{ clipPath: `circle(${R}px at ${x}px ${y}px)` }, { clipPath: `circle(${d.width / 2}px at ${x}px ${y}px)`, opacity: 1 }, { clipPath: `circle(${d.width / 2}px at ${x}px ${y}px)`, opacity: 0 }],
     { duration: 900, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' }).onfinish = () => w.remove();
 }
-const d0 = came ? 450 : 0;
-$('can').animate([{ transform: 'translateY(40%) rotate(8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: d0 + 100, easing: BACK, fill: 'backwards' });
-[[$('fruit'), 1], [$('flower'), -1]].forEach(([el, s], k) => el.animate([{ transform: `scale(.3) rotate(${-120 * s}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: d0 + 300 + k * 120, easing: BACK, fill: 'backwards' }));
-document.querySelectorAll('.p-info > *').forEach((el, k) => el.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, delay: d0 + 200 + k * 70, easing: EASE, fill: 'backwards' }));
+// появление первого экрана: после загрузки, если она была
+function intro() {
+  const d0 = came ? 450 : 0;
+  $('can').animate([{ transform: 'translateY(40%) rotate(8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: d0 + 100, easing: BACK, fill: 'backwards' });
+  [[$('fruit'), 1], [$('flower'), -1]].forEach(([el, s], k) => el.animate([{ transform: `scale(.3) rotate(${-120 * s}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: d0 + 300 + k * 120, easing: BACK, fill: 'backwards' }));
+  document.querySelectorAll('.p-info > *').forEach((el, k) => el.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, delay: d0 + 200 + k * 70, easing: EASE, fill: 'backwards' }));
+}
+if (window.LOADER) window.LOADER.then(intro); else intro();
 
 // появление блоков при прокрутке
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.2 });

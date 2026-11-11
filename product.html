@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="product.css">
 </head>
 <body class="pg">
+<div class="loader" id="loader" aria-hidden="true"><div class="loader-logo"><span class="logo"></span></div></div>
 
 <section class="p-top">
   <header class="head">
@@ -81,6 +82,12 @@
 </footer>
 
 <script src="data.js"></script>
+<script>
+  // какой фрукт в загрузке и нужна ли она (после перехода кругом — не нужна)
+  window.LOADER_FLAVOR = new URLSearchParams(location.search).get("f");
+  try { const w = JSON.parse(sessionStorage.getItem("wipe") || "null"); window.NO_LOADER = !!(w && Date.now() - w.t < 4000); } catch (e) {}
+</script>
+<script src="loader.js"></script>
 <script src="product.js"></script>
 </body>
 </html>

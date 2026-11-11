@@ -3,9 +3,10 @@
 (function () {
   const box = document.getElementById('loader');
   if (!box) return;
+  if (window.NO_LOADER) { box.remove(); return; } // пришли переходом кругом цвета — загрузка не нужна
   const F = window.FLAVORS;
-  // только фрукт первого вкуса, с которого начинается хиро (ананас)
-  const FIRST = F[0];
+  // только фрукт этого вкуса: на главной — первый (ананас), на странице вкуса — её фрукт
+  const FIRST = window.LOADER_FLAVOR ? flavorById(window.LOADER_FLAVOR) : F[0];
   const PICS = [`img/fruit-${FIRST.id}.webp`];
   const NEED = [...F.map((f) => `img/can-${f.id}.webp`), ...F.map((f) => `img/lid-${f.id}.webp`), ...F.map((f) => `img/fruit-${f.id}.webp`), ...F.map((f) => `img/${f.flower}.webp`)];
   const MIN = 2200; // не короче, чтобы успеть увидеть
