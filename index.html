@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMUSSI — тропические смусси</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="stage">
+    <header class="head">
+      <a class="logo" href="#" aria-label="SMUSSI"></a>
+      <nav class="nav">
+        <a href="#">Наша история</a>
+        <a href="#">Продукты</a>
+        <a href="#">Рецепты</a>
+        <a href="#">Вопросы</a>
+        <a href="#">Блог</a>
+      </nav>
+      <a class="btn btn--ghost head-buy" href="#">Где купить</a>
+      <button class="burger" aria-label="Меню"><span></span><span></span></button>
+    </header>
+
+    <div class="copy">
+      <p class="eyebrow">plant-based смусси · без&nbsp;сахара и&nbsp;молока</p>
+      <h1 class="title">Вся мощь тропических фруктов</h1>
+      <div class="flavor">
+        <div class="flavor-name"><span id="name">Ананас</span></div>
+        <p class="flavor-text" id="text"></p>
+      </div>
+      <a class="btn btn--main" href="#">Попробовать вкус</a>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="disc"></div>
+      <img class="deco deco--flower" id="flower" alt="">
+      <div class="cans" id="cans"></div>
+      <img class="deco deco--fruit" id="fruit" alt="">
+    </div>
+
+    <div class="picker" id="picker" role="tablist" aria-label="Вкусы"></div>
+
+    <div class="ctrl">
+      <button class="arrow" id="prev" aria-label="Предыдущий вкус"></button>
+      <div class="bar"><i id="bar"></i></div>
+      <button class="arrow arrow--next" id="next" aria-label="Следующий вкус"></button>
+    </div>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
