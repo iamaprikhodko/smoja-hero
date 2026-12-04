@@ -148,6 +148,44 @@
     });
   }
 
+  // активная иконка — всегда первой. При переключении: старая гаснет на месте,
+  // остальные сдвигаются вперёд, старая появляется в конце ряда по приезде банки
+  function pickerSwitch(id, D) {
+    const btns = [...picker.children];
+    const scale = stage.getBoundingClientRect().width / 1920;
+    const before = new Map(btns.map((b) => [b, b.getBoundingClientRect()]));
+    const oldActive = btns.find((b) => b.classList.contains('active'));
+    const i0 = RING.indexOf(id);
+    [...RING.slice(i0), ...RING.slice(0, i0)].forEach((fid) =>
+      picker.appendChild(btns.find((b) => b.dataset.flavor === fid)));
+    [...picker.children].forEach((b) => {
+      const dx = (before.get(b).left - b.getBoundingClientRect().left) / scale;
+      if (b === oldActive) {
+        // исчезает на своём месте, пролёт через ряд не показываем
+        b.animate(
+          [
+            { transform: `translateX(${dx}px) scale(1)`, opacity: 1 },
+            { transform: `translateX(${dx}px) scale(.8)`, opacity: 0 },
+          ],
+          { duration: 250, easing: 'ease-out', fill: 'forwards' }
+        );
+        // появление в конце ряда — когда банка прилетела
+        setTimeout(() => {
+          b.getAnimations().forEach((a) => a.cancel());
+          b.animate(
+            [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: 300, easing: 'ease-out' }
+          );
+        }, D);
+      } else if (Math.abs(dx) > 1) {
+        b.animate(
+          [{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0)' }],
+          { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }
+        );
+      }
+    });
+  }
+
   // --- переезд карусели: цепочка едет по диагонали, крайние уходят за окно ---
   // на 70% подлёта: фон начинает переливаться и шарик-на-фрукте делает оборот,
   // по приезде банки: меняется активная иконка
@@ -168,6 +206,7 @@
     animating = true;
     fruitB.src = `img/fruit/${id}.webp`; // новый вкус подкладываем под оборот
     fruitSpin = { start, dur: D, next: id }; // шарик крутится весь полёт банки
+    pickerSwitch(id, D); // старая иконка гаснет, ряд сдвигается, новая — первой
     (function move(now) {
       const p = Math.min(1, (now - start) / D);
       pos = from + (to - from) * ease(p);
