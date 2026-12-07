@@ -113,7 +113,7 @@ body {
   position: absolute; left: 50%; top: 50%;
   width: 60px; height: 60px;
   transform: translate(-50%, -50%);
-  transition: width .35s cubic-bezier(.34,1.56,.64,1), height .35s cubic-bezier(.34,1.56,.64,1);
+  transition: width 1s cubic-bezier(.42,0,.58,1), height 1s cubic-bezier(.42,0,.58,1);
   -webkit-user-drag: none;
 }
 .picker button.active img { width: 94px; height: 94px; }

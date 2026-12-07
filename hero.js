@@ -155,6 +155,11 @@
     const scale = stage.getBoundingClientRect().width / 1920;
     const before = new Map(btns.map((b) => [b, b.getBoundingClientRect()]));
     const oldActive = btns.find((b) => b.classList.contains('active'));
+    // старая активная сразу становится маленькой — большая всегда только первая
+    if (oldActive) {
+      oldActive.classList.remove('active');
+      oldActive.querySelector('img').src = iconSrc(oldActive.dataset.flavor, false);
+    }
     const i0 = RING.indexOf(id);
     [...RING.slice(i0), ...RING.slice(0, i0)].forEach((fid) =>
       picker.appendChild(btns.find((b) => b.dataset.flavor === fid)));
@@ -165,22 +170,22 @@
         b.animate(
           [
             { transform: `translateX(${dx}px) scale(1)`, opacity: 1 },
-            { transform: `translateX(${dx}px) scale(.8)`, opacity: 0 },
+            { transform: `translateX(${dx}px) scale(.85)`, opacity: 0 },
           ],
-          { duration: 250, easing: 'ease-out', fill: 'forwards' }
+          { duration: 350, easing: 'ease-out', fill: 'forwards' }
         );
-        // появление в конце ряда — когда банка прилетела
+        // проявляется маленькой в хвосте, пока первая уже растёт
         setTimeout(() => {
           b.getAnimations().forEach((a) => a.cancel());
           b.animate(
-            [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }],
-            { duration: 300, easing: 'ease-out' }
+            [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' }
           );
-        }, D);
+        }, 500);
       } else if (Math.abs(dx) > 1) {
         b.animate(
           [{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0)' }],
-          { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }
+          { duration: 950, easing: 'cubic-bezier(.16,1,.3,1)' }
         );
       }
     });
@@ -198,7 +203,7 @@
     if (delta < 0) delta += 6;
     if (delta > 3) delta -= 6; // кратчайшая сторона кольца
     const from = pos, to = pos + delta;
-    const D = 1000;
+    const D = 1400;
     const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
     const start = performance.now();
@@ -207,6 +212,7 @@
     fruitB.src = `img/fruit/${id}.webp`; // новый вкус подкладываем под оборот
     fruitSpin = { start, dur: D, next: id }; // шарик крутится весь полёт банки
     pickerSwitch(id, D); // старая иконка гаснет, ряд сдвигается, новая — первой
+    setTimeout(() => markPicker(id), 300); // растёт весь полёт, к приезду банки уже выросла
     (function move(now) {
       const p = Math.min(1, (now - start) / D);
       pos = from + (to - from) * ease(p);
@@ -219,7 +225,6 @@
         pos = ((to % 6) + 6) % 6;
         animating = false;
         if (!bgStarted) setBg(id);
-        markPicker(id);
       }
     })(start);
   }
