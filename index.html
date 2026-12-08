@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMUSSI — тропические смусси</title>
+<title>SMOJA — сила тропиков в ложке</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero.css">
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true"><div class="loader-logo"><span class="logo"></span></div></div>
 <section class="hero" id="hero">
-  <div class="stage">
+  <div class="stage" id="stage">
+    <div class="bg bg--a" id="bgA"></div>
+    <div class="bg bg--b" id="bgB"></div>
+
     <header class="head">
-      <a class="logo" href="#" aria-label="SMUSSI"></a>
+      <a class="logo" href="#" aria-label="SMOJA"><img src="img/logo-smoja.svg" alt="SMOJA"></a>
       <nav class="nav">
         <a href="#">Наша история</a>
         <a href="#">Продукты</a>
@@ -22,38 +24,24 @@
         <a href="#">Вопросы</a>
         <a href="#">Блог</a>
       </nav>
-      <a class="btn btn--ghost head-buy" href="#">Где купить</a>
-      <button class="burger" aria-label="Меню"><span></span><span></span></button>
+      <a class="pill pill--buy" href="#">Где купить</a>
     </header>
 
     <div class="copy">
-      <p class="eyebrow">plant-based смусси · без&nbsp;сахара и&nbsp;молока</p>
-      <h1 class="title">Вся мощь тропических фруктов</h1>
-      <div class="flavor">
-        <div class="flavor-name"><span id="name">Ананас</span></div>
-        <p class="flavor-text" id="text"></p>
-      </div>
-      <a class="btn btn--main" href="#">Попробовать вкус</a>
+      <h1 class="title"><span class="t1">Сила</span><span class="t2">Тропиков</span><span class="t3">В ложке</span></h1>
+      <p class="sub">Замороженный смузи из 100% фруктов</p>
+      <a class="pill pill--main" href="#">Выбрать вкус</a>
     </div>
 
     <div class="scene" id="scene">
-      <div class="disc"></div>
-      <img class="deco deco--flower" id="flower" alt="">
-      <div class="cans" id="cans"></div>
-      <img class="deco deco--fruit" id="fruit" alt="">
+      <div class="fruit" id="fruit"><img id="fruitA" alt=""><img id="fruitB" alt=""></div>
     </div>
 
     <div class="picker" id="picker" role="tablist" aria-label="Вкусы"></div>
 
-    <div class="ctrl">
-      <button class="arrow" id="prev" aria-label="Предыдущий вкус"></button>
-      <div class="bar"><i id="bar"></i></div>
-      <button class="arrow arrow--next" id="next" aria-label="Следующий вкус"></button>
-    </div>
+    <div class="tip" id="tip">Выбрать вкус</div>
   </div>
 </section>
-<script src="data.js"></script>
-<script src="loader.js"></script>
-<script src="app.js"></script>
+<script src="hero.js"></script>
 </body>
 </html>
