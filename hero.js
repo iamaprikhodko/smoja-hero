@@ -88,8 +88,67 @@
   let fruitSpin = null; // { start, dur, next }
   const spinEase = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
+  // --- предзагрузка кадров для оборота центральной банки ---
+  const seqCache = {};
+  function preload(id) {
+    if (!seqCache[id]) {
+      seqCache[id] = Array.from({ length: FRAMES }, (_, i) => {
+        const im = new Image();
+        im.src = frame(id, i);
+        return im;
+      });
+    }
+    return seqCache[id];
+  }
+
+  // --- оборот центральной банки по наведению ---
+  // крутится, пока мышь над банкой; убрали мышь — замерла на текущем кадре;
+  // снова навели — продолжает с того же места; клик свободен для перехода
+  let canSpin = null; // { phase: 'turn'|'hold'|'done', frame }
+  function startSpin() {
+    if (!canSpin) canSpin = { phase: 'turn', frame: 0, prev: 0 };
+  }
+
+  // --- наведение: плавный масштаб ---
+  const hovered = {};
+  const hoverK = {};
+  RING.forEach((id) => { hovered[id] = false; hoverK[id] = 1; });
+
+  let lastMs = 0;
   function tick(ms) {
     const t = ms / 1000;
+    const dt = lastMs ? ms - lastMs : 16; // реальное время, без капа — не проседает
+    lastMs = ms;
+
+    // оборот центральной банки (по часовой, одним направлением)
+    // продвигается только пока мышь над банкой; иначе — стоит на кадре
+    if (canSpin && canSpin.phase !== 'done' && hovered[current]) {
+      const c = canBy(current);
+      const rate = dt * 15 / 900; // пол-оборота за 900 мс
+      if (canSpin.phase === 'turn') {
+        canSpin.frame -= rate; // 0 → −15 (пол-оборота, спина) → −30 (лицо)
+        if (canSpin.frame <= -15 && canSpin.holdUntil === undefined && !canSpin.passedHalf) {
+          canSpin.passedHalf = true;
+          canSpin.frame = -15;
+          canSpin.holdUntil = ms + 800;
+          canSpin.phase = 'hold';
+        }
+        if (canSpin.frame <= -30) {
+          canSpin.phase = 'done';
+          c.src = frame(current, 0);
+        }
+      } else { // hold: пауза, этикетка к зрителю
+        if (ms >= canSpin.holdUntil) canSpin.phase = 'turn';
+      }
+      if (canSpin.phase !== 'done') {
+        const f = ((Math.round(canSpin.frame) % FRAMES) + FRAMES) % FRAMES;
+        if (f !== canSpin.prev) {
+          canSpin.prev = f;
+          c.src = frame(current, f);
+        }
+      }
+    }
+
     for (const id of RING) {
       const c = canBy(id);
       const s = slotAt(distOf(id));
@@ -97,11 +156,13 @@
       const k = animating ? 0 : 1; // в переезде без качания
       const y = Math.sin(t * w.speed + w.phase) * w.amp * k;
       const r = s.rot + Math.sin(t * w.speed * 0.8 + w.phase * 1.7) * w.rot * k;
+      const target = hovered[id] ? 1.05 : 1; // ховер: банка чуть растёт
+      hoverK[id] += (target - hoverK[id]) * 0.15;
       c.style.left = `${s.cx}px`;
       c.style.top = `${s.cy + y}px`;
       c.style.width = `${s.w}px`;
       c.style.zIndex = s.z;
-      c.style.transform = `translate(-50%, -50%) rotate(${r}deg)`;
+      c.style.transform = `translate(-50%, -50%) rotate(${r}deg) scale(${hoverK[id]})`;
     }
     let spin = 0;
     if (fruitSpin) {
@@ -197,6 +258,8 @@
   function select(id) {
     if (id === current || animating) return;
     current = id;
+    canSpin = null;
+    cans.forEach((c) => { c.src = frame(c.dataset.flavor, 0); });
 
     const target = RING.indexOf(id);
     let delta = (target - pos) % 6;
@@ -235,10 +298,20 @@
   fruitA.src = `img/fruit/${current}.webp`;
   requestAnimationFrame(tick);
 
-  // --- hover: только плашка у курсора ---
+  // --- hover: плашка у курсора + масштаб; у центральной — оборот с паузой ---
   cans.forEach((el) => {
-    el.addEventListener('mouseenter', () => tip.classList.add('on'));
-    el.addEventListener('mouseleave', () => tip.classList.remove('on'));
+    el.addEventListener('mouseenter', () => {
+      hovered[el.dataset.flavor] = true;
+      tip.classList.add('on');
+      if (el.dataset.flavor === current) {
+        preload(current);
+        startSpin();
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      hovered[el.dataset.flavor] = false;
+      tip.classList.remove('on');
+    });
     el.addEventListener('mousemove', (e) => {
       const r = stage.getBoundingClientRect();
       const scale = r.width / 1920;
@@ -247,6 +320,7 @@
     });
     el.addEventListener('click', () => {
       if (el.dataset.flavor !== current) select(el.dataset.flavor);
+      // центральная: переход на страницу вкуса — подключим, когда сверстаем
     });
   });
 })();
