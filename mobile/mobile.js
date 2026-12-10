@@ -5,9 +5,17 @@
     kiwi: 'Киви', orange: 'Апельсин', figs: 'Инжир',
   };
 
+  const phone = document.getElementById('phone');
   const bg = document.getElementById('bg');
   const picker = document.getElementById('picker');
   let current = 0;
+
+  function fit() {
+    const s = Math.min(1, innerWidth / 402, innerHeight / 874);
+    phone.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  addEventListener('resize', fit);
+  fit();
 
   function select(i) {
     current = i;
