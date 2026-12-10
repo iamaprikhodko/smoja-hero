@@ -104,9 +104,9 @@
   // --- оборот центральной банки по наведению ---
   // крутится, пока мышь над банкой; убрали мышь — замерла на текущем кадре;
   // снова навели — продолжает с того же места; клик свободен для перехода
-  let canSpin = null; // { phase: 'turn'|'hold'|'done', frame }
+  let canSpin = null; // { frame, prev, phase: 'turn1'|'hold'|'turn2' }
   function startSpin() {
-    if (!canSpin) canSpin = { phase: 'turn', frame: 0, prev: 0 };
+    if (!canSpin) canSpin = { frame: 0, prev: 0, phase: 'turn1' };
   }
 
   // --- наведение: плавный масштаб ---
@@ -121,31 +121,31 @@
     lastMs = ms;
 
     // оборот центральной банки (по часовой, одним направлением)
-    // продвигается только пока мышь над банкой; иначе — стоит на кадре
-    if (canSpin && canSpin.phase !== 'done' && hovered[current]) {
+    // продвигается только пока мышь над банкой; иначе — стоит на кадре;
+    // цикл: пол-оборота 0,9с → пауза 0,8с (этикетка) → пол-оборота до лица → повтор
+    if (canSpin && hovered[current]) {
       const c = canBy(current);
       const rate = dt * 15 / 900; // пол-оборота за 900 мс
-      if (canSpin.phase === 'turn') {
-        canSpin.frame -= rate; // 0 → −15 (пол-оборота, спина) → −30 (лицо)
-        if (canSpin.frame <= -15 && canSpin.holdUntil === undefined && !canSpin.passedHalf) {
-          canSpin.passedHalf = true;
+      if (canSpin.phase === 'turn1') {
+        canSpin.frame -= rate; // 0 → −15 (спина)
+        if (canSpin.frame <= -15) {
           canSpin.frame = -15;
-          canSpin.holdUntil = ms + 800;
           canSpin.phase = 'hold';
+          canSpin.holdUntil = ms + 800;
         }
+      } else if (canSpin.phase === 'hold') {
+        if (ms >= canSpin.holdUntil) canSpin.phase = 'turn2';
+      } else if (canSpin.phase === 'turn2') {
+        canSpin.frame -= rate; // −15 → −30 (лицо)
         if (canSpin.frame <= -30) {
-          canSpin.phase = 'done';
-          c.src = frame(current, 0);
+          canSpin.frame = 0;
+          canSpin.phase = 'turn1'; // полный оборот — сразу следующий круг
         }
-      } else { // hold: пауза, этикетка к зрителю
-        if (ms >= canSpin.holdUntil) canSpin.phase = 'turn';
       }
-      if (canSpin.phase !== 'done') {
-        const f = ((Math.round(canSpin.frame) % FRAMES) + FRAMES) % FRAMES;
-        if (f !== canSpin.prev) {
-          canSpin.prev = f;
-          c.src = frame(current, f);
-        }
+      const f = ((Math.round(canSpin.frame) % FRAMES) + FRAMES) % FRAMES;
+      if (f !== canSpin.prev) {
+        canSpin.prev = f;
+        c.src = frame(current, f);
       }
     }
 
@@ -153,7 +153,8 @@
       const c = canBy(id);
       const s = slotAt(distOf(id));
       const w = sway[id];
-      const k = animating ? 0 : 1; // в переезде без качания
+      const isSpinning = (id === current && canSpin && hovered[current]);
+      const k = (animating || isSpinning) ? 0 : 1; // в переезде и при вращении центральной — без качания
       const y = Math.sin(t * w.speed + w.phase) * w.amp * k;
       const r = s.rot + Math.sin(t * w.speed * 0.8 + w.phase * 1.7) * w.rot * k;
       const target = hovered[id] ? 1.05 : 1; // ховер: банка чуть растёт
